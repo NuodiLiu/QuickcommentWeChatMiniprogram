@@ -1,0 +1,116 @@
+<view class="container">
+
+  <!-- 内容类型切换 -->
+  <view class="tabs">
+    <view
+      wx:for="{{contentTypes}}"
+      wx:key="*this"
+      class="tab {{contentType === item ? 'active' : ''}}"
+      hover-class="tab-hover"
+      hover-stay-time="80"
+      data-value="{{item}}"
+      bindtap="onContentTypeTap"
+    >{{item}}</view>
+  </view>
+
+  <!-- 选择医生/护士 -->
+  <view
+    class="section row"
+    hover-class="row-hover"
+    hover-stay-time="80"
+    bindtap="onDoctorTap"
+  >
+    <text class="section-title flat">选择医生/护士</text>
+    <view class="row-right">
+      <text class="muted">{{doctor}}</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 选择服务/产品/套餐 -->
+  <view class="section">
+    <view class="title-row">
+      <text class="section-title flat">选择服务/产品/套餐</text>
+      <text wx:if="{{selectedServices.length || selectedHighlights.length}}" class="link" bindtap="onClearSelection">清空</text>
+    </view>
+    <view class="chips">
+      <view
+        wx:for="{{services}}"
+        wx:key="*this"
+        class="chip {{selectedServicesMap[item] ? 'active' : ''}}"
+        hover-class="chip-hover"
+        hover-stay-time="80"
+        data-value="{{item}}"
+        bindtap="onToggleService"
+      >{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 选择宣传点 -->
+  <view class="section">
+    <text class="section-title">选择宣传点</text>
+    <view class="chips">
+      <view
+        wx:for="{{highlights}}"
+        wx:key="*this"
+        class="chip {{selectedHighlightsMap[item] ? 'active' : ''}}"
+        hover-class="chip-hover"
+        hover-stay-time="80"
+        data-value="{{item}}"
+        bindtap="onToggleHighlight"
+      >{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 选择字数 -->
+  <view class="section">
+    <text class="section-title">选择字数要求</text>
+    <view class="chips">
+      <view
+        wx:for="{{lengths}}"
+        wx:key="*this"
+        class="chip {{length === item ? 'active' : ''}}"
+        hover-class="chip-hover"
+        hover-stay-time="80"
+        data-value="{{item}}"
+        bindtap="onLengthTap"
+      >{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <view
+    class="btn-primary {{loading ? 'disabled' : ''}}"
+    hover-class="{{loading ? '' : 'btn-primary-hover'}}"
+    hover-stay-time="80"
+    bindtap="onGenerate"
+  >
+    {{loading ? '生成中...' : '生成'}}
+  </view>
+
+  <!-- 结果卡片 -->
+  <view wx:if="{{result}}" class="result-card">
+    <view class="result-header">
+      <text class="result-label">生成结果（{{contentType}}）</text>
+    </view>
+    <text class="result-text" user-select="true" selectable="true">{{result}}</text>
+    <view class="result-actions">
+      <view
+        class="btn-secondary"
+        hover-class="btn-secondary-hover"
+        hover-stay-time="80"
+        bindtap="onGenerate"
+      >重新生成</view>
+      <view
+        class="btn-primary inline {{copied ? 'copied' : ''}}"
+        hover-class="btn-primary-hover"
+        hover-stay-time="80"
+        bindtap="onCopy"
+      >{{copied ? '✓ 已复制' : '一键复制'}}</view>
+    </view>
+  </view>
+
+  <!-- 错误 -->
+  <view wx:if="{{error}}" class="error-text">{{error}}</view>
+
+</view>

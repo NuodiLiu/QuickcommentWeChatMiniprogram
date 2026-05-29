@@ -1,0 +1,17 @@
+<view class="page">
+  <view class="title">{{meta.title}}</view>
+  <view class="tip">{{meta.tip}}</view>
+
+  <view class="qr-box">
+    <image
+      wx:if="{{qr}}"
+      class="qr"
+      src="{{qr}}"
+      mode="aspectFit"
+      show-menu-by-longpress="{{true}}"
+    />
+    <view wx:else class="qr placeholder">二维码待商家配置</view>
+  </view>
+
+  <button wx:if="{{wxid}}" class="btn" bindtap="onCopyId">复制微信号</button>
+</view>

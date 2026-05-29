@@ -1,0 +1,144 @@
+.tabs {
+  display: flex;
+  background: #ffffff;
+  border-radius: 999rpx;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 28rpx;
+  color: #999999;
+  border-radius: 999rpx;
+  transition: all 0.2s;
+}
+
+.tab.active {
+  background: #ff7a45;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tab-hover {
+  opacity: 0.7;
+}
+
+.row-hover {
+  background-color: #fafafa;
+}
+
+.chip-hover {
+  opacity: 0.7;
+}
+
+.btn-primary-hover {
+  background-color: #e85e2a;
+}
+
+.btn-secondary-hover {
+  background-color: #fff0e6;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.row-right {
+  display: flex;
+  align-items: center;
+  color: #999999;
+}
+
+.arrow {
+  margin-left: 8rpx;
+  font-size: 32rpx;
+  color: #cccccc;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title.flat {
+  margin-bottom: 0;
+}
+
+.link {
+  font-size: 26rpx;
+  color: #ff7a45;
+  padding: 4rpx 12rpx;
+}
+
+.btn-primary.inline {
+  display: block;
+  flex: 1;
+  margin: 0 0 0 16rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  transition: background-color 0.2s;
+}
+
+.btn-primary.copied {
+  background-color: #52c41a;
+}
+
+.btn-secondary {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  border: 2rpx solid #ff7a45;
+  color: #ff7a45;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.result-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-top: 24rpx;
+  border: 2rpx solid #ffe2d1;
+}
+
+.result-header {
+  margin-bottom: 16rpx;
+}
+
+.result-label {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.result-text {
+  display: block;
+  font-size: 30rpx;
+  line-height: 1.7;
+  color: #333333;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.result-actions {
+  display: flex;
+  margin-top: 28rpx;
+}
+
+.error-text {
+  color: #ff4d4f;
+  font-size: 26rpx;
+  text-align: center;
+  margin-top: 16rpx;
+  padding: 16rpx;
+  background: #fff1f0;
+  border-radius: 12rpx;
+}

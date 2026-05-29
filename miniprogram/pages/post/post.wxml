@@ -1,0 +1,13 @@
+<view class="page">
+  <view wx:if="{{status === 'loading'}}" class="state">正在打开视频号…</view>
+
+  <view wx:elif="{{status === 'ready'}}" class="state">
+    已为你打开视频号
+    <button class="btn" bindtap="onRetry">没反应？重新打开</button>
+  </view>
+
+  <view wx:else class="state">
+    <view class="title">视频号</view>
+    <view class="tip">商家暂未配置视频号</view>
+  </view>
+</view>

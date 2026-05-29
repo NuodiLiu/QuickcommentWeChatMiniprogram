@@ -1,0 +1,40 @@
+<view class="container">
+
+  <!-- 店铺信息卡片 -->
+  <view class="shop-card" hover-class="shop-card-hover" hover-stay-time="80" bindtap="onOpenLocation">
+    <view class="shop-name">{{shop.name}}</view>
+    <view class="shop-address">
+      <text class="addr-text">{{shop.address}}</text>
+      <text class="map-icon">📍</text>
+    </view>
+  </view>
+
+  <!-- 5 个分组 -->
+  <view
+    wx:for="{{groups}}"
+    wx:for-item="group"
+    wx:key="title"
+    class="group"
+  >
+    <view class="group-title">{{group.title}}</view>
+    <view class="group-grid">
+      <view
+        wx:for="{{group.items}}"
+        wx:for-item="item"
+        wx:key="id"
+        class="grid-item"
+        data-item="{{item}}"
+        bindtap="onPlatformTap"
+        hover-class="grid-item-hover"
+      >
+        <view class="grid-icon">{{item.icon}}</view>
+        <view class="grid-name">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-tip">
+    <text>提示：第三方 App 跳转能力受微信限制，无法直达 App 评价页。点击按钮会优先尝试跳转对应小程序，失败时复制店名引导你去 App 搜索。</text>
+  </view>
+
+</view>

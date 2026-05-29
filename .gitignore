@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+website/dist/
+
+# Local env / secrets
+server/.env
+**/.env.local
+
+# Aliyun CLI download artifact
+*.tgz
+
+# Local setup scripts that contain credentials
+scripts/setup-aliyun.sh
+
+# macOS
+.DS_Store
+
+# Serverless Devs cache
+.s/
+
+# Logs
+*.log

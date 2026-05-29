@@ -1,0 +1,44 @@
+name: deploy-miniapp
+
+# 上传微信小程序「体验版」。正式发布仍需在公众平台手动提交审核，不纳入 CI。
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 版本号
+        required: true
+        default: '0.1.0'
+  push:
+    branches: [main]
+    paths: ['miniprogram/**', '!miniprogram/docs/**']
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Write upload key
+        run: printf '%s' "${{ secrets.WX_CI_PRIVATE_KEY }}" > private.key
+
+      - name: Upload trial version
+        env:
+          WX_APPID: ${{ secrets.WX_APPID }}
+          VERSION: ${{ github.event.inputs.version || format('0.1.{0}', github.run_number) }}
+        run: |
+          npx --yes miniprogram-ci upload \
+            --pp ./miniprogram \
+            --pkp ./private.key \
+            --appid "$WX_APPID" \
+            --uv "$VERSION" \
+            -r 1 \
+            --enable-es6 true \
+            --desc "CI 上传 $VERSION"
+
+      - name: Cleanup
+        if: always()
+        run: rm -f private.key

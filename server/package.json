@@ -1,0 +1,10 @@
+{
+  "name": "quickcomment-server",
+  "private": true,
+  "version": "0.1.0",
+  "description": "阿里云 FC Web 函数：H5 + 小程序后端 API",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  }
+}

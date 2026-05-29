@@ -1,0 +1,61 @@
+name: deploy-web
+
+on:
+  push:
+    branches: [main]
+    paths: ['website/**', '.github/workflows/deploy-web.yml']
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_USE_MOCK: '0'
+          VITE_API_BASE: ${{ vars.VITE_API_BASE }}
+
+      # 安装 ossutil 并同步静态产物到 OSS（RAM 子账号 AK）
+      - name: Install ossutil
+        run: |
+          curl -o ossutil.zip https://gosspublic.alicdn.com/ossutil/v2/2.0.0/ossutil-2.0.0-linux-amd64.zip
+          unzip -j ossutil.zip -d /usr/local/bin
+          chmod +x /usr/local/bin/ossutil
+
+      - name: Sync to OSS
+        env:
+          OSS_ACCESS_KEY_ID: ${{ secrets.ALIYUN_AK_ID }}
+          OSS_ACCESS_KEY_SECRET: ${{ secrets.ALIYUN_AK_SECRET }}
+          OSS_REGION: ${{ vars.OSS_REGION }}
+        run: |
+          ossutil sync ./dist oss://${{ vars.OSS_BUCKET }}/ --delete --force
+
+      # 刷新 CDN 缓存（ICP 备案 + 绑定自定义域名后才生效，备案前跳过不影响部署）
+      - name: Install Aliyun CLI
+        uses: aliyun/setup-aliyun-cli-action@v1
+
+      - name: Refresh CDN
+        continue-on-error: true
+        env:
+          ALIYUN_AK_ID: ${{ secrets.ALIYUN_AK_ID }}
+          ALIYUN_AK_SECRET: ${{ secrets.ALIYUN_AK_SECRET }}
+        run: |
+          aliyun configure set \
+            --access-key-id "$ALIYUN_AK_ID" \
+            --access-key-secret "$ALIYUN_AK_SECRET" \
+            --region ${{ vars.OSS_REGION }}
+          aliyun cdn RefreshObjectCaches \
+            --ObjectPath "https://${{ vars.CDN_DOMAIN }}/" \
+            --ObjectType Directory

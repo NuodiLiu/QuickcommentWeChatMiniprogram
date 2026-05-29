@@ -1,0 +1,35 @@
+# Serverless Devs 部署描述（阿里云函数计算 FC3，Web 函数）
+# 部署：在 server/ 目录执行 `s deploy`（鉴权用 RAM 子账号 AK，见环境变量 ALIBABA_CLOUD_ACCESS_KEY_ID/SECRET）
+edition: 3.0.0
+name: quickcomment-server
+access: default
+
+vars:
+  region: cn-hangzhou
+
+resources:
+  api:
+    component: fc3
+    props:
+      region: ${vars.region}
+      functionName: quickcomment-api
+      description: H5 + 小程序后端 API
+      runtime: nodejs20
+      handler: index.handler
+      memorySize: 256
+      instanceConcurrency: 20
+      # 预留实例=0：闲时不计费（成本优先）
+      timeout: 30
+      code: ./
+      environmentVariables:
+        # 部署后在 FC 控制台或用 aliyun fc UpdateFunction 更新真实 key
+        # 空值时 server 自动用内置文案兜底，功能链路仍可测试
+        DEEPSEEK_API_KEY: ""
+      triggers:
+        - triggerName: http
+          triggerType: http
+          triggerConfig:
+            authType: anonymous
+            methods:
+              - GET
+              - POST
